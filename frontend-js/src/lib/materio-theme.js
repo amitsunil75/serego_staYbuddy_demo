@@ -1,0 +1,21 @@
+/** Materio MUI admin template design tokens (ported for Tailwind forms) */
+export const materioTheme = {
+  primary: "#8C57FF",
+  primaryLight: "#A379FF",
+  primaryDark: "#7E4EE6",
+  textPrimary: "rgb(46 38 61 / 0.9)",
+  textSecondary: "rgb(46 38 61 / 0.7)",
+  textDisabled: "rgb(46 38 61 / 0.4)",
+  inputBorder: "rgb(46 38 61 / 0.22)",
+  inputBorderHover: "rgb(46 38 61 / 0.6)",
+  divider: "rgb(46 38 61 / 0.12)",
+  bodyBg: "#F4F5FA",
+  paper: "#FFFFFF",
+  error: "#FF4C51",
+  success: "#56CA00",
+  warning: "#FFB400",
+  info: "#16B1FF",
+  borderRadius: "6px",
+  formSpacing: "1.25rem",
+  fieldsPerStep: 4,
+};

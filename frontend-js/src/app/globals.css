@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans);
+  --font-heading: var(--font-poppins);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+:root {
+  --background: #f4f7fe;
+  --foreground: #2b3674;
+  --card: #ffffff;
+  --card-foreground: #2b3674;
+  --primary: #4318ff;
+  --primary-foreground: #ffffff;
+  --secondary: #eff4fb;
+  --muted: #f4f7fe;
+  --muted-foreground: #707eae;
+  --accent: #eff4fb;
+  --border: #e0e5f2;
+  --input: #eff4fb;
+  --ring: #4318ff;
+  --destructive: #ee5d50;
+  --success: #05cd99;
+  --warning: #ffce20;
+  --danger: #ee5d50;
+  --materio-primary: #8c57ff;
+  --materio-border: rgb(46 38 61 / 0.22);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-variant-ligatures: none;
+}
+
+body.dialog-open {
+  overflow: hidden;
+}
+
+.horizon-gradient {
+  background: linear-gradient(135deg, #868cff 0%, #4318ff 100%);
+}
+
+.card {
+  @apply rounded-2xl border border-[#4318FF]/10 bg-white shadow-sm;
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-[#4318FF]/15 bg-[#F4F7FE] px-4 py-3 text-sm text-[#2B3674] outline-none transition placeholder:text-[#A3AED0] focus:border-[#4318FF] focus:ring-2 focus:ring-[#4318FF]/20;
+}
+
+select.input-field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A3AED0' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 2.5rem;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-xl bg-[#8C57FF] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#7E4EE6] disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center rounded-xl border border-[#4318FF]/20 bg-white px-5 py-3 text-sm font-semibold text-[#4318FF] transition hover:bg-[#F4F7FE];
+}
+
+/* Dialog animation */
+@keyframes dialog-in {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.dialog-panel {
+  animation: dialog-in 0.2s ease-out;
+}
+
+/* Wizard scrollbar */
+.wizard-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.wizard-scroll::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background-color: #a3aed0;
+}
+
+/* Materio floating label — stay up when field has value */
+.materio-has-value > label,
+.materio-has-value > .materio-select-label {
+  top: 0.5rem !important;
+  transform: none !important;
+  font-size: 0.75rem !important;
+  color: rgb(46 38 61 / 0.7);
+}
+
+.materio-form-input {
+  @apply h-14 w-full rounded-md border bg-white px-3.5 pt-4 pb-2 text-sm outline-none transition-colors;
+  border-color: var(--materio-border);
+  color: rgb(46 38 61 / 0.9);
+}
+.materio-form-input:hover {
+  border-color: rgb(46 38 61 / 0.6);
+}
+.materio-form-input:focus {
+  border-color: var(--materio-primary);
+  box-shadow: 0 0 0 1px var(--materio-primary);
+}
+
+.materio-form-select {
+  @apply h-14 w-full appearance-none rounded-md border bg-white px-3.5 pt-3 pr-10 text-sm outline-none transition-colors;
+  border-color: var(--materio-border);
+  color: rgb(46 38 61 / 0.9);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A3AED0' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+.materio-form-select:hover {
+  border-color: rgb(46 38 61 / 0.6);
+}
+.materio-form-select:focus {
+  border-color: var(--materio-primary);
+  box-shadow: 0 0 0 1px var(--materio-primary);
+}
+
+/* Date/number inputs — hide browser spinners clutter */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}

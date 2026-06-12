@@ -1,0 +1,14 @@
+{
+  "experimentalServices": {
+    "frontend": {
+      "entrypoint": "frontend",
+      "routePrefix": "/",
+      "framework": "nextjs"
+    },
+    "backend": {
+      "entrypoint": "backend/src/main.ts",
+      "routePrefix": "/_/backend",
+      "framework": "nestjs"
+    }
+  }
+}
